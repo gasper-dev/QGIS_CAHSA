@@ -1,6 +1,7 @@
 [general]
 name=CAHSA Plugin
-qgisMinimumVersion=3.38.0
+qgisMinimumVersion=3.22.0
+qgisMaximumVersion=4.99
 description=Plugin de QGIS para procesos relacionados con CAHSA.(Creditos: Bella, Olman, Abad)
 version=1.0.4
 author=Gaspar Tabora Funez 
