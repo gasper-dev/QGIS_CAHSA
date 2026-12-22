@@ -114,25 +114,29 @@ class ProcesarCAHSAPlugin:
 
         # Quitar botón
         if self.action is not None:
+            try:
+                self.iface.removeToolBarIcon(
+                    self.action
+                )
 
-            self.iface.removeToolBarIcon(
-                self.action
-            )
+                self.iface.removePluginMenu(
+                    "CAHSA",
+                    self.action
+                )
 
-            self.iface.removePluginMenu(
-                "CAHSA",
-                self.action
-            )
-
-            self.action.deleteLater()
-
-            self.action = None
+                self.action.deleteLater()
+            except Exception:
+                pass
+            finally:
+                self.action = None
 
         # Quitar proveedor
         if self.provider is not None:
-
-            QgsApplication.processingRegistry().removeProvider(
-                self.provider
-            )
-
-            self.provider = None
+            try:
+                QgsApplication.processingRegistry().removeProvider(
+                    self.provider
+                )
+            except Exception:
+                pass
+            finally:
+                self.provider = None
